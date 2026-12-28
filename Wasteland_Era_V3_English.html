@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101821">
+  <title>Wasteland Era: Survival Frontier | Strategy Game V3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#0b1118;--panel:#121d27;--panel2:#172531;--line:#263847;--text:#e8edf0;--muted:#91a3af;--cyan:#7dd3c7;--cyan2:#b7eee3;--orange:#e6a35f;--red:#d87969;--green:#72c49c;--shadow:0 16px 45px rgba(0,0,0,.22)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1c3037 0,#101a23 34%,var(--bg) 78%);color:var(--text);font-family:system-ui,system-ui,sans-serif;min-height:100vh}.scanlines{pointer-events:none;position:fixed;inset:0;opacity:.035;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px);z-index:5}.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid #263640;background:rgba(9,16,23,.86);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--cyan);color:var(--cyan);font-size:24px;font-weight:900;transform:skew(-5deg);box-shadow:inset 0 0 18px #7dd3c722}.brand-title{font-weight:900;letter-spacing:3px}.brand-sub,.eyebrow,.card-kicker{font-family:Rajdhani,sans-serif;letter-spacing:2px;color:var(--cyan);font-size:11px;font-weight:700}.topbar-right{display:flex;align-items:center;gap:16px}.whoami{font-size:13px;color:var(--muted)}.pill{padding:5px 10px;border-radius:99px;font-size:11px;border:1px solid var(--line)}.pill-muted{color:var(--muted)}.pill-success{color:var(--green);border-color:#376952}.pill-warning{color:#f1bd78;border-color:#8b653e}.auth-wrap{max-width:1180px;margin:7vh auto 60px;padding:0 24px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}.hero-panel{padding:30px 0}.hero-panel h1{font-size:clamp(38px,5vw,64px);line-height:1.2;letter-spacing:1px;margin:18px 0}.hero-panel h1 span{color:var(--cyan)}.hero-panel p{max-width:520px;color:var(--muted);line-height:1.9}.hero-stats{display:flex;gap:44px;margin-top:45px}.hero-stats div{display:flex;flex-direction:column}.hero-stats b{font:700 32px Rajdhani;color:var(--orange)}.hero-stats small{color:var(--muted);font-size:12px}.panel{background:linear-gradient(145deg,rgba(23,37,49,.96),rgba(16,27,37,.96));border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.auth-card{padding:28px}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:22px}.tab{background:none;border:0;color:var(--muted);padding:8px 14px;cursor:pointer;font:inherit}.tab.active{color:var(--cyan);border-bottom:2px solid var(--cyan)}.auth-form h2{margin:0 0 5px}.muted,.auth-form p{color:var(--muted);font-size:13px}.auth-form label{display:block;font-size:12px;color:#b9c6ce;margin:18px 0}.auth-form input{display:block;width:100%;margin-top:8px;padding:13px 14px;background:#0d1720;border:1px solid #314352;border-radius:9px;color:var(--text);outline:none;font:inherit}.auth-form input:focus{border-color:var(--cyan)}.btn{border:1px solid transparent;border-radius:9px;padding:10px 15px;cursor:pointer;font:600 13px system-ui;transition:.15s}.btn:disabled{opacity:.45;cursor:not-allowed}.btn-primary{background:var(--cyan);color:#0c1b21}.btn-primary:hover{background:var(--cyan2);transform:translateY(-1px)}.btn-secondary{background:#203544;color:var(--cyan2);border-color:#355366}.btn-secondary:hover{background:#294454}.btn-ghost{background:transparent;color:var(--muted);border-color:var(--line)}.btn-ghost:hover{color:var(--text);border-color:#506575}.full{width:100%;padding:13px;margin-top:8px}.tiny-note{color:#8497a3;font-size:11px;line-height:1.7;margin-top:14px}.message{font-size:12px;line-height:1.7;color:var(--orange);margin-top:12px;min-height:18px}.config-warning{margin-top:12px;padding:12px;border:1px solid #8b653e;border-radius:9px;color:#f2c48b;font-size:12px;line-height:1.7;background:#5b3c211f}.hidden{display:none!important}.app-shell{max-width:1600px;margin:0 auto;padding:24px 3vw 60px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px}.sidebar{padding:18px 13px;align-self:start;position:sticky;top:96px;min-height:calc(100vh - 120px);display:flex;flex-direction:column}.profile-mini{display:flex;align-items:center;gap:11px;padding:8px 8px 20px;border-bottom:1px solid var(--line)}.profile-mini b{display:block;font-size:13px}.profile-mini small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.avatar{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#376c70,#b17b47);display:grid;place-items:center;font-size:20px;font-weight:900;color:white}.side-nav{display:grid;gap:5px;margin-top:19px}.nav-item{position:relative;border:0;background:transparent;color:#9fb0bb;text-align:left;padding:12px;border-radius:8px;cursor:pointer;font:500 13px system-ui}.nav-item span{display:inline-block;width:28px;color:var(--cyan);font-size:17px}.nav-item:hover,.nav-item.active{background:#233946;color:#eaf8f5}.unread-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-left:5px}.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:16px 6px 4px;color:var(--muted);font-size:11px}.sidebar-foot small{display:block;margin-top:9px;line-height:1.6}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px #72c49c;margin-right:6px}.main-content{min-width:0}.resource-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:12px;margin-bottom:25px}.resource-item{padding:5px 8px;border-right:1px solid var(--line);min-width:0}.resource-item:last-child{border:0}.resource-item small{display:block;color:var(--muted);font-size:10px}.resource-item b{font:700 19px Rajdhani;color:var(--text)}.resource-symbol{color:var(--orange);margin-right:5px}.page{display:none}.page.active{display:block}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:4px 0 24px}.page-heading h1{margin:7px 0 5px;font-size:30px}.page-heading p{margin:0;color:var(--muted);font-size:13px}.heading-chip{font-size:11px;color:var(--green);border:1px solid #376952;padding:8px 12px;border-radius:9px;white-space:nowrap}.overview-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}.command-card{grid-row:span 2;padding:20px;min-height:300px}.command-card h2{margin:4px 0}.command-art{height:150px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse,#2d5555 0,#203c43 30%,#152a34 70%,transparent 71%);overflow:hidden}.radar-ring{position:absolute;width:160px;height:160px;border:1px solid #73c7b34c;border-radius:50%;box-shadow:0 0 0 18px #73c7b314,0 0 0 38px #73c7b30a}.shelter-icon{font-size:90px;color:var(--cyan);text-shadow:0 0 25px #7dd3c7aa}.level-line{color:var(--muted);font-size:12px}.level-line b{color:var(--orange);margin-left:8px}.stat-card{padding:19px;min-height:140px}.big-stat{font:700 43px Rajdhani;color:var(--cyan);margin-top:11px}.big-stat span{font-size:16px;color:var(--muted)}.stat-card p{color:var(--muted);font-size:12px;margin:0 0 14px}.meter{height:5px;background:#273c48;border-radius:99px;overflow:hidden;margin:13px 0}.meter i{display:block;height:100%;background:var(--cyan)}.micro-note{font-size:10px;color:#8497a3;min-height:30px;margin:10px 0}.section-title{display:flex;justify-content:space-between;align-items:center;margin:30px 0 13px}.section-title h2{font-size:18px;margin:4px 0}.status-panel{padding:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.status-cell{border-right:1px solid var(--line);padding-right:12px}.status-cell:last-child{border:0}.status-cell b{display:block;font-size:13px}.status-cell small{color:var(--muted);font-size:11px}.notice-panel{padding:14px 17px;margin-top:16px;display:flex;gap:15px;align-items:flex-start;font-size:12px;color:var(--muted);line-height:1.7}.notice-panel b{color:var(--orange);white-space:nowrap}.building-grid,.survivor-grid,.explore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.building-card,.survivor-card,.explore-card{padding:17px}.building-top{display:flex;justify-content:space-between;gap:10px}.building-icon{width:42px;height:42px;border-radius:12px;background:#27414a;display:grid;place-items:center;font-size:22px;color:var(--cyan)}.building-card h3,.survivor-card h3,.explore-card h3{margin:13px 0 5px;font-size:15px}.building-card p,.survivor-card p,.explore-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.7;min-height:35px}.building-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:15px 0}.building-cost{border-top:1px solid var(--line);padding-top:10px;color:#b7c4ca;font-size:10px;line-height:1.8;min-height:48px}.building-card .btn{width:100%;margin-top:10px}.gacha-banner{padding:23px;display:flex;justify-content:space-between;gap:25px;align-items:center;border-color:#716041;background:linear-gradient(110deg,#322c25,#172832 60%,#183a3b)}.gacha-banner h2{margin:5px 0}.gacha-banner p{color:var(--muted);font-size:12px;margin:0}.gacha-action{text-align:right;min-width:150px}.ticket-display{font-size:12px;color:#e7c27e;margin-bottom:12px}.ticket-display b{font:700 24px Rajdhani}.survivor-card{position:relative;overflow:hidden}.survivor-card:before{content:"";position:absolute;right:-25px;top:-35px;width:95px;height:95px;border-radius:50%;background:#74cbb51a}.rarity{font-size:10px;padding:4px 8px;border-radius:20px;border:1px solid var(--line);display:inline-block}.rarity-common{color:#b6c1c7}.rarity-uncommon{color:#85d0a0}.rarity-rare{color:#8fc3f0}.rarity-epic{color:#c6a1f0}.rarity-legendary{color:#edc46f}.survivor-stats{display:flex;gap:12px;margin-top:13px;font:600 12px Rajdhani;color:#c8d6db}.survivor-stats span{color:var(--muted);font:10px system-ui}.explore-map{padding:14px;margin-bottom:14px}.map-grid{height:210px;position:relative;overflow:hidden;border-radius:10px;background-color:#203438;background-image:linear-gradient(30deg,transparent 48%,#66827624 49%,#66827624 51%,transparent 52%),linear-gradient(120deg,transparent 48%,#66827618 49%,#66827618 51%,transparent 52%),repeating-linear-gradient(0deg,transparent 0 38px,#9ac6aa10 39px),repeating-linear-gradient(90deg,transparent 0 38px,#9ac6aa10 39px);background-size:90px 90px,110px 110px,auto,auto}.map-label{position:absolute;left:16px;top:13px;font:700 10px Rajdhani;letter-spacing:2px;color:#b4d2c8}.map-route{position:absolute;left:14%;right:13%;top:55%;height:2px;background:repeating-linear-gradient(90deg,#daaa6a 0 8px,transparent 8px 15px);transform:rotate(-8deg)}.map-pin{position:absolute;padding:6px 10px;background:#172d34;border:1px solid #6a9689;border-radius:7px;font-size:11px;color:#d8e8df;box-shadow:0 5px 15px #0005}.pin-a{left:12%;top:40%}.pin-b{left:32%;top:70%}.pin-c{left:49%;top:34%}.pin-d{right:24%;top:62%}.pin-e{right:8%;top:29%}.explore-card .btn{margin-top:12px;width:100%}.stack-list{display:grid;gap:12px}.mail-card,.crisis-card{padding:17px;display:flex;justify-content:space-between;gap:18px;align-items:center}.mail-card h3,.crisis-card h3{font-size:14px;margin:0 0 6px}.mail-card p,.crisis-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}.mail-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.mail-meta{font-size:10px;color:#8397a2;margin-top:7px}.arena-intro{display:flex;gap:22px;padding:25px;align-items:center}.arena-emblem{width:86px;height:86px;display:grid;place-items:center;border-radius:22px;background:#273d46;color:var(--orange);font-size:48px;flex:none}.arena-intro h2{margin:0 0 9px}.arena-intro p{color:var(--muted);font-size:12px;line-height:1.8;margin:0}.arena-rules{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.arena-rules span{border:1px solid var(--line);border-radius:20px;padding:5px 10px;color:var(--cyan);font-size:10px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#d7f4e9;color:#102c27;padding:11px 18px;border-radius:9px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;z-index:30;font-size:12px;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-backdrop{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:20px;z-index:20}.modal{width:min(520px,100%);padding:25px;position:relative}.modal-close{position:absolute;right:13px;top:10px;border:0;background:none;color:var(--muted);font-size:25px;cursor:pointer}.modal h2{margin-top:0}.config-inline{display:grid;gap:10px}.config-inline input{width:100%;padding:11px;background:#0b151d;border:1px solid var(--line);border-radius:8px;color:white}.muted-text{color:var(--muted);font-size:12px;line-height:1.7}@media(max-width:1100px){.resource-strip{grid-template-columns:repeat(4,1fr)}.overview-grid{grid-template-columns:1fr 1fr}.command-card{grid-row:span 2}.building-grid,.survivor-grid,.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.auth-wrap{grid-template-columns:1fr;margin-top:24px;gap:15px}.hero-panel{padding:15px 5px}.hero-panel h1{font-size:38px}.hero-stats{gap:25px;margin-top:25px}.app-shell{display:block;padding:14px 12px 40px}.sidebar{position:static;min-height:0;margin-bottom:13px;padding:10px}.profile-mini{padding:3px 5px 10px}.side-nav{display:flex;overflow-x:auto;margin-top:8px;padding-bottom:2px}.nav-item{white-space:nowrap;padding:9px 10px;font-size:11px}.nav-item span{width:18px}.sidebar-foot{display:none}.resource-strip{grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;margin-bottom:17px}.resource-item{padding:4px;border-right:0;border-bottom:1px solid var(--line)}.resource-item b{font-size:16px}.page-heading{align-items:flex-start;flex-direction:column}.page-heading h1{font-size:25px}.overview-grid{grid-template-columns:1fr 1fr}.command-card{grid-column:span 2;grid-row:auto;min-height:240px}.status-panel{grid-template-columns:1fr 1fr}.status-cell:nth-child(2){border:0}.building-grid,.survivor-grid,.explore-grid{grid-template-columns:1fr 1fr}.gacha-banner{align-items:flex-start;flex-direction:column}.gacha-action{text-align:left}.mail-card,.crisis-card{align-items:flex-start;flex-direction:column}.mail-actions{justify-content:flex-start}.arena-intro{align-items:flex-start;flex-direction:column}.topbar{padding:0 14px}.whoami{display:none}}@media(max-width:430px){.building-grid,.survivor-grid,.explore-grid{grid-template-columns:1fr}.overview-grid{grid-template-columns:1fr 1fr}.stat-card{padding:13px}.big-stat{font-size:34px}.resource-strip{grid-template-columns:repeat(4,1fr)}.auth-card{padding:20px}}
+
+
+
+/* V2 visual settlement + team interface */
+.settlement-panel{padding:14px;margin-bottom:18px;background:linear-gradient(145deg,#20352c,#17251f);border:1px solid #526a4b;overflow:hidden}
+.settlement-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.settlement-head h2{margin:3px 0;font-size:19px}.settlement-head p{margin:0;color:#b7c6b2;font-size:11px}
+.settlement-map{height:340px;position:relative;overflow:hidden;border-radius:14px;border:1px solid #87956b;background:radial-gradient(ellipse at 50% 50%,#84966a 0 12%,transparent 13%),radial-gradient(ellipse at 15% 20%,#647a50 0 13%,transparent 14%),radial-gradient(ellipse at 88% 23%,#718458 0 17%,transparent 18%),radial-gradient(ellipse at 15% 85%,#71865b 0 16%,transparent 17%),linear-gradient(135deg,#536947,#7e8c5e 48%,#4d6548);box-shadow:inset 0 0 40px #17201888}
+.settlement-map:before{content:"";position:absolute;inset:0;background-image:linear-gradient(30deg,transparent 48%,#d4d4a022 49%,#d4d4a022 51%,transparent 52%),linear-gradient(150deg,transparent 48%,#d4d4a022 49%,#d4d4a022 51%,transparent 52%);background-size:72px 42px;opacity:.8}
+.settlement-road{position:absolute;background:#b7a77b;border:3px solid #d7c99c;box-shadow:0 3px 0 #756e4e;opacity:.9}.settlement-road.r1{width:115%;height:30px;left:-8%;top:52%;transform:skewY(-25deg)}.settlement-road.r2{width:30px;height:120%;left:49%;top:-8%;transform:rotate(28deg)}
+.settlement-tree{position:absolute;font-size:24px;filter:drop-shadow(0 4px 1px #263622)}
+.settlement-building{position:absolute;width:86px;min-height:72px;border:2px solid #eee0b8;border-radius:9px;background:linear-gradient(145deg,#d7c49a,#8b7959);box-shadow:0 7px 0 #514a38,0 10px 13px #17201888;transform:rotate(-3deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#2d3024;padding:5px 3px;z-index:1}
+.settlement-building:before{content:"";position:absolute;top:-9px;left:8px;right:8px;height:15px;background:#a34f3e;clip-path:polygon(50% 0,100% 100%,0 100%)}.settlement-building:active{transform:translateY(3px) rotate(-3deg)}.settlement-building .emoji{font-size:25px;line-height:28px;z-index:1}.settlement-building b,.settlement-building small{z-index:1}.settlement-building b{font-size:10px}.settlement-building small{font-size:9px;color:#4c513c}.settlement-building.center{left:39%;top:34%;width:104px;height:90px;background:linear-gradient(145deg,#e7d4a7,#a88c5e)}.settlement-building.farm{left:6%;top:16%}.settlement-building.water{right:6%;top:16%}.settlement-building.barracks{left:6%;bottom:10%}.settlement-building.lab{right:6%;bottom:10%}.settlement-building.med{left:39%;bottom:5%}.settlement-person{position:absolute;font-size:22px;filter:drop-shadow(0 3px 1px #243322);animation:settleBob 2s ease-in-out infinite;z-index:2}@keyframes settleBob{50%{transform:translateY(-4px)}}.settlement-caption{position:absolute;left:9px;bottom:8px;background:#1c2b22d9;border:1px solid #ffffff33;border-radius:8px;padding:6px 9px;font-size:10px;color:#e5e6c9;z-index:3}
+.team-hero{padding:20px;background:linear-gradient(115deg,#263e32,#172831);border:1px solid #46654e;margin-bottom:14px}.team-hero h2{margin:5px 0}.team-hero p{margin:4px 0;color:var(--muted);font-size:12px}.team-members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.team-member{padding:14px;text-align:center;background:linear-gradient(145deg,#203640,#14232b);border:1px solid #34505a;border-radius:12px}.team-member .member-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;background:linear-gradient(145deg,#bd965d,#59412f);font-size:22px}.team-member b{display:block;font-size:12px}.team-member small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.team-resources{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.team-resource{padding:10px;background:#0e1b20;border:1px solid #2a4249;border-radius:9px}.team-resource small{display:block;color:var(--muted);font-size:10px}.team-resource b{font:700 17px Rajdhani;color:var(--orange)}.team-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.team-box{padding:17px}.team-box h3{margin:0 0 12px;font-size:15px}.team-list{display:grid;gap:8px}.team-line{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;background:#0e1b20;border:1px solid #2a4249;border-radius:8px;font-size:11px}.team-line span{color:var(--muted)}.team-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.team-donate-form,.team-trade-form{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.team-donate-form label,.team-trade-form label{font-size:10px;color:var(--muted)}.team-donate-form input,.team-trade-form input,.team-trade-form select{width:100%;margin-top:5px;padding:8px;background:#0b151d;border:1px solid #314352;border-radius:8px;color:var(--text)}.team-empty{padding:18px;border:1px dashed #526a4b;border-radius:12px;color:var(--muted);font-size:12px;line-height:1.8}.btn-danger{background:#7b4038;color:#fff0e9;border:1px solid #b15d50}.team-small-form{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.team-small-form label{font-size:10px;color:var(--muted)}.team-small-form input{width:100%;margin-top:4px;padding:8px;background:#0b151d;border:1px solid #314352;border-radius:8px;color:var(--text)}
+@media(max-width:760px){.settlement-map{height:315px}.settlement-building{width:72px;min-height:65px}.settlement-building.center{width:88px;height:80px}.team-columns{grid-template-columns:1fr}.team-resources{grid-template-columns:repeat(3,1fr)}.team-members{gap:6px}.team-member{padding:10px 5px}.team-donate-form,.team-trade-form{grid-template-columns:repeat(2,1fr)}}
+
+/* Admin console styles embedded in this same file */
+
+    .admin-shell{max-width:1280px;margin:28px auto;padding:0 22px 60px}.admin-login{max-width:440px;margin:8vh auto;padding:26px}.admin-login label,.admin-form label{display:block;color:#b9c6ce;font-size:12px;margin:14px 0}.admin-login input,.admin-form input,.admin-form textarea,.admin-form select{display:block;width:100%;margin-top:7px;padding:11px 12px;background:#0b151d;border:1px solid #314352;border-radius:8px;color:#e8edf0;font:inherit}.admin-form textarea{min-height:110px;resize:vertical}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.admin-panel{padding:20px}.admin-panel h2{font-size:18px;margin:0 0 8px}.admin-panel p{font-size:12px;color:#91a3af;line-height:1.7}.admin-panel .btn{margin-top:8px}.admin-table{width:100%;border-collapse:collapse;font-size:12px}.admin-table th,.admin-table td{text-align:left;border-bottom:1px solid #263847;padding:10px 8px;vertical-align:top}.admin-table th{color:#91a3af;font-weight:500}.admin-table td{color:#dce6e9}.admin-table-wrap{overflow:auto}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-resource-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.admin-resource-grid label{margin:4px 0}.admin-resource-grid input{padding:8px}.admin-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.admin-head h1{font-size:25px;margin:5px 0}.admin-tag{font-size:11px;border:1px solid #6b5838;color:#e9bd78;border-radius:20px;padding:6px 10px}.admin-message{color:#e6b875;font-size:12px;min-height:18px;margin-top:8px}.admin-full{grid-column:1/-1}@media(max-width:800px){.admin-grid{grid-template-columns:1fr}.admin-resource-grid{grid-template-columns:1fr 1fr}.admin-head{align-items:flex-start;gap:12px;flex-direction:column}}
+  
+
+/* ===== PLAYER CLIENT ART DIRECTION: original painterly survival strategy game ===== */
+#game-view{--bg:#18251e;--panel:#334735;--panel2:#405a40;--line:#71805a;--text:#fff4d9;--muted:#d0c6a5;--cyan:#f1c56f;--cyan2:#ffe3a0;--orange:#e99b4b;--green:#9dc77b;--shadow:0 12px 30px rgba(18,27,17,.34);color:var(--text);}
+#game-view .panel{background:linear-gradient(155deg,rgba(75,94,59,.97),rgba(42,62,43,.98));border:1px solid rgba(224,196,128,.58);border-radius:15px;box-shadow:inset 0 1px 0 rgba(255,245,201,.18),0 9px 22px rgba(0,0,0,.24);}
+#game-view .sidebar{background:linear-gradient(180deg,#455d3e,#283d30 78%,#20352b);border:1px solid #b79b5b;border-radius:16px;box-shadow:0 12px 30px #101b16aa;}
+#game-view .avatar{border:2px solid #f0d18a;border-radius:13px;background:linear-gradient(145deg,#a9b875,#6d8a59);box-shadow:0 3px 10px #17271988;}
+#game-view .nav-item{color:#e6dfc4;border:1px solid transparent;border-radius:10px;font-weight:650;transition:.18s;}
+#game-view .nav-item span{color:#ffd17a;text-shadow:0 1px 3px #38240f;}
+#game-view .nav-item:hover,#game-view .nav-item.active{background:linear-gradient(90deg,#d99b4b,#b87536);border-color:#ffe1a1;color:#fff8e8;box-shadow:inset 0 1px 0 #fff3c766,0 3px 9px #17271977;}
+#game-view .resource-strip{background:linear-gradient(180deg,#4d6545,#2e4736);border:1px solid #c5a35f;border-radius:13px;padding:12px 14px;box-shadow:0 7px 18px #17271966;}
+#game-view .resource-item{border-color:#8b9565;}#game-view .resource-item small{color:#e0d5b2;}#game-view .resource-item b{color:#fff0c5;text-shadow:0 1px 2px #263323;}
+#game-view .resource-symbol{color:#ffd47a;}
+#game-view .eyebrow,#game-view .brand-sub,#game-view .card-kicker{color:#ffe09a;text-shadow:0 1px 2px #2a301e;}
+#game-view .page-heading h1{color:#fff1cf;text-shadow:0 2px 3px #1b2c20;letter-spacing:.4px;}
+#game-view .page-heading p,#game-view .muted{color:#e0d7b9;}
+#game-view .heading-chip{background:#294532aa;border-color:#9bb879;color:#d9f0b5;}
+#game-view .btn{border-radius:10px;font-weight:750;box-shadow:inset 0 1px 0 #ffffff55,0 3px 7px #17271966;}
+#game-view .btn-primary{background:linear-gradient(180deg,#ffdf91,#d99a45);border:1px solid #ffe8ad;color:#4b3218;}
+#game-view .btn-primary:hover{background:linear-gradient(180deg,#ffedb4,#edb65c);transform:translateY(-2px);}
+#game-view .btn-secondary{background:linear-gradient(180deg,#8fa96b,#587348);border:1px solid #c4d29a;color:#fff6d9;}
+#game-view .btn-ghost{background:#263e30aa;border:1px solid #9ba66e;color:#f4e9c9;}
+#game-view .pill{background:#243a2dcc;border-color:#a5a66d;color:#f5e8bf;}
+#game-view .pill-success{background:#365c3c;border-color:#b1d28a;color:#e5f6c8;}
+#game-view .pill-warning{background:#714b2b;border-color:#e3b46d;color:#ffe0a1;}
+#game-view .settlement-panel{background:linear-gradient(160deg,#647a4c,#334e37);border:2px solid #d5b46d;overflow:hidden;}
+#game-view .settlement-head{position:relative;z-index:1;}
+#game-view .settlement-map{position:relative;isolation:isolate;min-height:330px;border:2px solid #b69a5e;border-radius:13px;overflow:hidden;background:radial-gradient(ellipse at 48% 48%,#a6ad68 0,#798d56 28%,#526e46 55%,#344f3b 100%);box-shadow:inset 0 0 55px #203d2d88;}
+#game-view .settlement-map:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(25deg,transparent 0 35px,#d9d28b16 36px 38px),radial-gradient(ellipse at 20% 20%,#d7ce8a44,transparent 25%),radial-gradient(ellipse at 80% 70%,#1d402b55,transparent 32%);}
+#game-view .settlement-road{background:linear-gradient(90deg,#9e8a5c,#d2bd83 45%,#8c7951);border:2px solid #e2ce91;box-shadow:0 3px 6px #243b2b99;opacity:.95;}
+#game-view .settlement-building{border:2px solid #f0d18a!important;border-radius:12px!important;background:linear-gradient(155deg,#e5c37d,#9d7746)!important;color:#402e1b!important;box-shadow:0 6px 12px #1c3026aa,inset 0 1px 0 #fff3c7!important;transition:transform .18s,filter .18s;}
+#game-view .settlement-building:hover{transform:translateY(-5px) scale(1.04);filter:brightness(1.12);}
+#game-view .settlement-building .emoji{filter:drop-shadow(0 3px 2px #513c22);}
+#game-view .settlement-building small{color:#604626!important;}
+#game-view .settlement-tree{filter:drop-shadow(0 3px 2px #203a25);font-size:25px;}
+#game-view .settlement-person{filter:drop-shadow(0 3px 2px #203a25);font-size:23px;}
+#game-view .settlement-caption{background:#243c2bd9;color:#f6e7b9;border:1px solid #b69a5e;border-radius:8px;padding:6px 10px;}
+#game-view .stat-card,#game-view .status-panel,#game-view .notice-panel,#game-view .gacha-banner,#game-view .explore-map,#game-view .arena-intro{border-color:#b99d60;}
+#game-view .big-stat{color:#ffdc8a;text-shadow:0 2px 3px #2b3826;}
+#game-view .meter{background:#263c2d;border:1px solid #9ba66e;height:8px;}#game-view .meter i{background:linear-gradient(90deg,#8dbb68,#f1d17b);}
+#game-view .building-grid,#game-view .survivor-grid,#game-view .explore-grid{gap:15px;}
+#game-view .building-card,#game-view .survivor-card,#game-view .explore-card,#game-view .team-box,#game-view .stack-item{background:linear-gradient(155deg,#536b48,#304a37)!important;border:1px solid #c1a365!important;border-radius:14px!important;box-shadow:0 7px 16px #17271966,inset 0 1px 0 #fff2c233!important;}
+#game-view .building-card:hover,#game-view .survivor-card:hover,#game-view .explore-card:hover{transform:translateY(-3px);transition:.18s;}
+#game-view .explore-map{background:linear-gradient(135deg,#6c8152,#344f3a);padding:12px;border:2px solid #c3a464;}
+#game-view .map-grid{border-radius:11px;background-color:#82905b;background-image:linear-gradient(35deg,#ffffff10 25%,transparent 25%),linear-gradient(145deg,#233e2b44 25%,transparent 25%),repeating-linear-gradient(0deg,transparent 0 34px,#e5d59a20 35px 36px),repeating-linear-gradient(90deg,transparent 0 34px,#e5d59a20 35px 36px);}
+#game-view .map-label{color:#fff0c4;text-shadow:0 2px 3px #263323;}
+#game-view .map-pin{background:linear-gradient(180deg,#ffe39a,#bd7e3c);border:2px solid #fff0bb;color:#4c321b;border-radius:10px;box-shadow:0 4px 10px #1c3026aa;font-weight:800;}
+#game-view .gacha-banner{background:linear-gradient(120deg,#6c774a,#344d38);border:2px solid #c8a96b;}
+#game-view .ticket-display{color:#ffe2a0;}
+#game-view .section-title h2{color:#fff0c9;}
+#game-view .tiny-note,#game-view .micro-note{color:#d0c6a5;}
+#game-view input,#game-view select,#game-view textarea{background:#24392d;color:#fff2d1;border:1px solid #9c9c69;border-radius:8px;}
+#game-view .status-cell{border-color:#839066;}
+#game-view .notice-panel{background:linear-gradient(120deg,#4d6545,#334b38);color:#e5dbbb;}
+#game-view .notice-panel b{color:#ffdf91;}
+#game-view .arena-emblem{color:#ffdb8c;text-shadow:0 4px 10px #1c3026;}
+#game-view .sidebar-foot{color:#d7d0ad;border-color:#89946b;}
+#game-view .sidebar-foot small{color:#bfc5a0;}
+#game-view .main-content{padding-bottom:25px;}
+@media(max-width:900px){#game-view.app-shell{grid-template-columns:1fr;padding:12px 12px 90px;gap:12px}#game-view .sidebar{position:fixed;z-index:20;left:10px;right:10px;bottom:8px;top:auto;min-height:0;height:auto;padding:7px 8px;border-radius:14px;background:linear-gradient(180deg,#506a48,#263e30);box-shadow:0 8px 24px #0d1a12cc}#game-view .profile-mini,#game-view .sidebar-foot{display:none}#game-view .side-nav{display:flex;overflow-x:auto;gap:4px;margin:0;scrollbar-width:none}#game-view .side-nav::-webkit-scrollbar{display:none}#game-view .nav-item{flex:0 0 auto;text-align:center;padding:8px 9px;font-size:11px;white-space:nowrap}#game-view .nav-item span{display:block;width:auto;font-size:17px;margin-bottom:2px}#game-view .resource-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:16px;padding:8px}#game-view .resource-item{border-right:0;border-bottom:1px solid #89946b;padding:5px}#game-view .resource-item b{font-size:16px}#game-view .overview-grid{grid-template-columns:1fr 1fr}#game-view .command-card{grid-column:1/-1;grid-row:auto}#game-view .status-panel{grid-template-columns:repeat(2,1fr)}#game-view .building-grid,#game-view .survivor-grid,#game-view .explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#game-view .settlement-map{min-height:290px}}
+@media(max-width:520px){#game-view .page-heading{align-items:flex-start;flex-direction:column;margin-bottom:16px}#game-view .page-heading h1{font-size:25px}#game-view .overview-grid{grid-template-columns:1fr 1fr;gap:9px}#game-view .command-card{grid-column:1/-1;padding:13px}#game-view .stat-card{padding:13px;min-height:120px}#game-view .big-stat{font-size:34px}#game-view .building-grid,#game-view .survivor-grid,#game-view .explore-grid{grid-template-columns:1fr 1fr;gap:9px}#game-view .resource-item small{font-size:9px}#game-view .settlement-map{min-height:260px}#game-view .settlement-building{min-width:68px;padding:6px!important}#game-view .settlement-building .emoji{font-size:22px}#game-view .settlement-building b{font-size:10px}#game-view .settlement-building small{font-size:8px}#game-view .notice-panel{display:block}#game-view .notice-panel b{display:block;margin-bottom:4px}}
+
+</style>
+<meta name="game-version" content="2.0-team-alpha">
+</head>
+<body class="game-body">
+  <div class="scanlines"></div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">W</div><div><div class="brand-title">WASTELAND ERA</div><div class="brand-sub">WASTELAND SURVIVAL</div></div></div>
+    <div class="topbar-right"><span id="connection-pill" class="pill pill-muted">Disconnected</span><span id="whoami" class="whoami">SURVIVOR TERMINAL</span><button id="logout-btn" class="btn btn-ghost hidden">Logout</button></div>
+  </header>
+
+  <main class="auth-wrap" id="auth-view">
+    <section class="hero-panel">
+      <div class="eyebrow">SURVIVAL NETWORK // TWO TEAMS · SIX SURVIVORS</div>
+      <h1>Civilization has fallen.<br><span>Your base still stands.</span></h1>
+      <p>Build your shelter, recruit survivors, explore the wasteland, and prove your strategy in the arena.</p>
+      <div class="hero-stats"><div><b>6</b><small>PLAYER SLOTS</small></div><div><b>100</b><small>SURVIVOR COLLECTION LIMIT</small></div><div><b>24/7</b><small>SHARED WORLD SERVICE</small></div></div>
+    </section>
+    <section class="auth-card panel">
+      <div class="tabs auth-tabs"><button class="tab active" data-auth-tab="login">Sign In</button><button class="tab" data-auth-tab="register">Create Account</button></div>
+      <div id="login-form" class="auth-form">
+        <h2>Return to Shelter</h2><p class="muted">Enter your base using your player name and password.</p>
+        <label>Player Name<input id="login-name" autocomplete="username" maxlength="20" placeholder="e.g. Ranger01"></label>
+        <label>Password<input id="login-password" type="password" autocomplete="current-password" placeholder="Enter password"></label>
+        <button id="login-btn" class="btn btn-primary full">Enter the Wasteland</button>
+      </div>
+      <div id="register-form" class="auth-form hidden">
+        <h2>Create Survivor Profile</h2><p class="muted">Only a player name and password are required. No real email address is needed.</p>
+        <label>Player Name<input id="register-name" autocomplete="username" maxlength="20" placeholder="3–163–16 letters, numbers, or underscores"></label>
+        <label>Password<input id="register-password" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+        <label>Confirm Password<input id="register-confirm" type="password" autocomplete="new-password" placeholder="Enter password again"></label>
+        <label>Join a Team<select id="register-team"><option value="alpha">Team Alpha (3 players)</option><option value="bravo">Team Bravo (3 players)</option></select></label>
+        <button id="register-btn" class="btn btn-primary full">Create Survivor Account</button>
+        <div class="tiny-note">This server has two fixed teams, with up to 3 players per team. Full teams cannot be selected.</div>
+      </div>
+      <div id="auth-message" class="message" role="status"></div>
+      <button id="show-admin-btn" class="btn btn-ghost full" type="button" style="margin-top:14px">Admin Login</button>
+      <div id="config-warning" class="config-warning hidden">Connecting to the Wasteland Era database. If connection fails, check your Supabase project and Authentication settings.</div>
+    </section>
+  </main>
+
+  <main id="game-view" class="app-shell hidden">
+    <aside class="sidebar panel">
+      <div class="profile-mini"><div class="avatar" id="avatar-initial">S</div><div><b id="player-name-label">Survivors</b><small id="base-name-label">Personal Shelter</small></div></div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="overview"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-page="base"><span>▦</span> Base Development</button>
+        <button class="nav-item" data-page="team"><span>⚑</span> Team Headquarters</button>
+        <button class="nav-item" data-page="survivors"><span>◈</span> Survivors</button>
+        <button class="nav-item" data-page="explore"><span>⌖</span> Wasteland Exploration</button>
+        <button class="nav-item" data-page="crisis"><span>⚠</span> Crisis Events</button>
+        <button class="nav-item" data-page="mail"><span>✉</span> Inbox <i id="unread-dot" class="unread-dot hidden"></i></button>
+        <button class="nav-item" data-page="arena"><span>✣</span> Arena</button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> Local Time <span id="local-clock"></span><small>Production runs only while the game connection is active</small></div>
+    </aside>
+
+    <section class="main-content">
+      <div class="resource-strip panel" id="resource-strip"></div>
+      <section class="page active" id="page-overview">
+        <div class="page-heading"><div><div class="eyebrow">COMMAND CENTER</div><h1>Shelter Overview</h1><p>Keep your base running today.</p></div><div class="heading-chip"><span class="status-dot"></span> Online Production Active</div></div>
+        <div class="overview-grid">
+          <article class="panel settlement-panel command-card"><div class="settlement-head"><div><div class="card-kicker">YOUR SURVIVOR SETTLEMENT</div><h2 id="overview-base-name">Personal Shelter</h2><p>Select a building to manage it · Command Center <b id="command-level">Lv.1</b></p></div><span class="pill pill-success">Safe Zone</span></div><div class="settlement-map"><div class="settlement-road r1"></div><div class="settlement-road r2"></div><span class="settlement-tree" style="left:4%;top:5%">🌲</span><span class="settlement-tree" style="right:8%;top:7%">🌲</span><span class="settlement-tree" style="right:10%;bottom:7%">🌳</span><span class="settlement-tree" style="left:15%;bottom:8%">🌳</span><button class="settlement-building farm" data-jump="base"><span class="emoji">🌾</span><b>Farm</b><small>Food Production</small></button><button class="settlement-building water" data-jump="base"><span class="emoji">🚰</span><b>Water Purifier</b><small>Water Production</small></button><button class="settlement-building center" data-jump="base"><span class="emoji">🏰</span><b>Command Center</b><small>Shelter Core</small></button><button class="settlement-building barracks" data-jump="base"><span class="emoji">🛡️</span><b>Barracks</b><small>Defense Training</small></button><button class="settlement-building lab" data-jump="base"><span class="emoji">🔬</span><b>Research Lab</b><small>Technology Research</small></button><button class="settlement-building med" data-jump="base"><span class="emoji">🏥</span><b>Medical Center</b><small>Medical Support</small></button><span class="settlement-person" style="left:31%;top:57%">🧑‍🌾</span><span class="settlement-person" style="right:28%;top:31%;animation-delay:.6s">🧑‍🔧</span><span class="settlement-person" style="left:61%;bottom:8%;animation-delay:1s">🧑‍⚕️</span><div class="settlement-caption">📍 Shelter Safe Zone · Building upgrades affect production</div></div></article>
+          <article class="panel stat-card"><div class="card-kicker">SURVIVOR ROSTER</div><div class="big-stat" id="survivor-count">0<span>/100</span></div><p>Survivors Collected</p><div class="meter"><i id="survivor-meter" style="width:0%"></i></div><button class="btn btn-secondary" data-jump="survivors">View Collection</button></article>
+          <article class="panel stat-card"><div class="card-kicker">RECRUIT TICKETS</div><div class="big-stat" id="ticket-count">0</div><p>Recruit Tickets</p><div class="micro-note">Duplicate survivors are converted into universal upgrade materials.</div><button class="btn btn-secondary" data-jump="survivors">Recruit Survivors</button></article>
+          <article class="panel stat-card"><div class="card-kicker">ARENA POINTS</div><div class="big-stat" id="arena-points">0</div><p>Arena Points</p><div class="micro-note">Used for rankings and rewards.</div><button class="btn btn-secondary" data-jump="arena">Arena</button></article>
+        </div>
+        <div class="section-title"><div><div class="eyebrow">BASE STATUS</div><h2>Base Status</h2></div><button class="btn btn-ghost" id="refresh-btn">↻ Refresh Data</button></div>
+        <div class="panel status-panel" id="base-status-list"></div>
+        <div class="notice-panel panel"><b>Survival Tip</b><span>Base production and resource consumption pause when you close the game or lose connection. Barracks training continues after resources have been paid.</span></div>
+      </section>
+
+      <section class="page" id="page-base">
+        <div class="page-heading"><div><div class="eyebrow">SHELTER DEVELOPMENT</div><h1>Base Development</h1><p>Upgrade facilities to expand your shelter.</p></div></div>
+        <div class="building-grid" id="building-grid"></div>
+        <div class="tiny-note">Building costs, production rates, and upgrade times are initial test values and may be adjusted. Final balance values have not yet been approved by player vote.</div>
+      </section>
+
+      <section class="page" id="page-survivors">
+        <div class="page-heading"><div><div class="eyebrow">SURVIVOR COLLECTION</div><h1>Survivor Roster</h1><p>Each player can collect up to 100 unique survivors. Duplicates are converted into universal upgrade materials.</p></div></div>
+        <div class="gacha-banner panel"><div><div class="eyebrow">RECRUITMENT CENTER</div><h2>Recruitment Center</h2><p>Use Recruit Tickets to obtain new survivors.</p><div class="tiny-note">Initial recruitment rates are test defaults and can be adjusted in the SQL table gacha_rarity_rates.</div></div><div class="gacha-action"><div class="ticket-display">✦ <b id="gacha-ticket-count">0</b> Recruit Tickets</div><button id="draw-one-btn" class="btn btn-primary">Recruit x1</button></div></div>
+        <div class="section-title"><div><div class="eyebrow">YOUR COLLECTION</div><h2>Owned Survivors</h2></div><span class="muted" id="survivor-total-label">0 / 100</span></div>
+        <div class="survivor-grid" id="survivor-grid"></div>
+      </section>
+
+      <section class="page" id="page-explore">
+        <div class="page-heading"><div><div class="eyebrow">WASTELAND FIELD</div><h1>Wasteland Exploration</h1><p>Choose a location while online. Send survivors to investigate and collect supplies.</p></div></div>
+        <div class="explore-map panel"><div class="map-grid"><div class="map-label">WASTELAND SECTOR // 04</div><div class="map-route"></div><div class="map-pin pin-a">Old Town</div><div class="map-pin pin-b">Medical District</div><div class="map-pin pin-c">Industrial Zone</div><div class="map-pin pin-d">Forest</div><div class="map-pin pin-e">Research Station</div></div></div>
+        <div class="explore-grid" id="explore-grid"></div>
+        <div id="explore-result" class="message"></div>
+      </section>
+
+      <section class="page" id="page-crisis">
+        <div class="page-heading"><div><div class="eyebrow">WORLD EMERGENCY</div><h1>Wasteland Crisis</h1><p>Join missions while an event is active and claim rewards after completing its objectives.</p></div></div>
+        <div id="crisis-list" class="stack-list"></div>
+      </section>
+
+      <section class="page" id="page-mail">
+        <div class="page-heading"><div><div class="eyebrow">SECURE INBOX</div><h1>Inbox</h1><p>Collect system announcements, event notices, and administrator rewards here.</p></div><button class="btn btn-ghost" id="mail-refresh-btn">Refresh Inbox</button></div>
+        <div id="mail-list" class="stack-list"></div>
+      </section>
+
+      <section class="page" id="page-team">
+        <div class="page-heading"><div><div class="eyebrow">TEAM HEADQUARTERS</div><h1>Team Headquarters</h1><p>Each team has three players. Personal base resources are separate from team headquarters resources.</p></div><button class="btn btn-ghost" id="team-refresh-btn">Refresh Team</button></div>
+        <div id="team-content" class="team-empty">Loading team data…</div>
+      </section>
+
+      <section class="page" id="page-arena">
+        <div class="page-heading"><div><div class="eyebrow">WASTELAND ARENA</div><h1>Wasteland Arena</h1><p>1Real-time 1v1 and 2v2 matches.</p></div><span class="pill pill-warning">Coming in a Future Update</span></div>
+        <div class="panel arena-intro"><div class="arena-emblem">✣</div><div><h2>Arena data structure planned</h2><p>This release focuses on accounts, bases, resources, recruitment, exploration, crises, and inbox. Real-time rooms, turn-based maps, unit durability, territory control, reconnect handling, and reward settlement are planned for a future update. These features are not presented as working buttons.</p><div class="arena-rules"><span>11v1 / 2v2</span><span>Real-Time Battles</span><span>Random Maps</span><span>Up to 3 Capture Zones</span></div></div></div>
+        <div class="notice-panel panel"><b>Arena Rules Preserved</b><span>Your approved arena rules will guide the next development phase. This page does not claim that matches are already playable.</span></div>
+      </section>
+    </section>
+  </main>
+
+
+  <main id="admin-view" class="admin-shell hidden">
+    <div class="admin-head">
+      <div><div class="eyebrow">ADMIN CONTROL ROOM</div><h1>Admin Console</h1><p class="muted">The player and admin interfaces are included in one HTML file. Only accounts authorized in Supabase can manage the game.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="admin-logout" class="btn btn-ghost hidden" type="button">Sign Out of Admin</button><button id="admin-back-btn" class="btn btn-secondary" type="button">Back to Player Login</button></div>
+    </div>
+
+    <section id="admin-login" class="panel admin-login">
+      <div class="eyebrow">RESTRICTED ACCESS</div><h1>Administrator Login</h1><p class="muted">Admin accounts are separate from player accounts. Use an admin account created and authorized in Supabase.</p>
+      <label>Admin Username<input id="admin-name" value="admin" autocomplete="username"></label>
+      <label>Password<input id="admin-password" type="password" autocomplete="current-password"></label>
+      <button id="admin-login-btn" class="btn btn-primary full">Open Admin Console</button>
+      <div id="admin-login-message" class="admin-message"></div>
+      <div id="admin-config-warning" class="config-warning hidden">Make sure the admin user exists in Supabase Authentication and is authorized in the game_admins table.</div>
+    </section>
+
+    <section id="admin-dashboard" class="hidden">
+      <div class="admin-head"><div><div class="eyebrow">GAME OPERATIONS</div><h1>Admin Console</h1><p class="muted">Manage players, send in-game mail, adjust resources, and schedule crisis events.</p></div><button id="admin-refresh" class="btn btn-secondary">↻ Refresh Data</button></div>
+      <div class="panel admin-panel" style="margin-bottom:16px"><div class="eyebrow">PLAYER ROSTER</div><h2>Player Roster</h2><div id="player-table" class="admin-table-wrap"><p>Loading…</p></div></div>
+      <div class="panel admin-panel" style="margin-bottom:16px"><div class="eyebrow">TEAM CONTROL</div><h2>Team & Captain Management</h2><p>Admins can assign team members and appoint captains. Each team holds up to three players; a captain must already belong to that team.</p><div class="form-row"><label>Player<select id="team-admin-player"></select></label><label>Target Team<select id="team-admin-team"><option value="alpha">Team Alpha</option><option value="bravo">Team Bravo</option></select></label></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="team-admin-assign" class="btn btn-secondary">Assign / Change Team</button><button id="team-admin-captain" class="btn btn-primary">Appoint as Captain</button></div><div id="team-admin-message" class="admin-message"></div></div>
+      <div class="admin-grid">
+        <section class="panel admin-panel">
+          <div class="eyebrow">IN-GAME INBOX</div><h2>Send In-Game Mail</h2><p>Select “All Players” to send a broadcast. Set a reward to 0 to omit that resource.</p>
+          <form id="mail-form" class="admin-form">
+            <label>Recipient<select id="mail-recipient"><option value="all">All Players</option></select></label>
+            <label>Mail Subject<input id="mail-subject" maxlength="80" required placeholder="e.g. Weekly Wasteland Supplies"></label>
+            <label>Mail Message<textarea id="mail-body" maxlength="3000" required placeholder="Enter your message to players"></textarea></label>
+            <div class="form-row"><label>Mail Type<select id="mail-type"><option>Admin Message</option><option>System Announcement</option><option>Event Reward</option><option>Settlement Notice</option></select></label><label>Expiration Date (optional)<input id="mail-expiry" type="datetime-local"></label></div>
+            <div class="eyebrow" style="margin-top:18px">Attached Rewards</div>
+            <div class="admin-resource-grid">
+              <label>Food<input id="mail-food" type="number" min="0" value="0"></label><label>Water<input id="mail-water" type="number" min="0" value="0"></label>
+              <label>Wood<input id="mail-wood" type="number" min="0" value="0"></label><label>Steel<input id="mail-steel" type="number" min="0" value="0"></label>
+              <label>Fuel<input id="mail-fuel" type="number" min="0" value="0"></label><label>Coins<input id="mail-coins" type="number" min="0" value="0"></label>
+              <label>Upgrade Materials<input id="mail-materials" type="number" min="0" value="0"></label><label>Recruit Tickets<input id="mail-tickets" type="number" min="0" value="0"></label>
+            </div>
+            <button class="btn btn-primary full" type="submit">Send Mail</button><div id="mail-message" class="admin-message"></div>
+          </form>
+        </section>
+
+        <section class="panel admin-panel">
+          <div class="eyebrow">RESOURCE CONTROL</div><h2>Adjust Player Resources</h2><p>Positive values add resources; negative values deduct them. The database prevents balances from going below zero.</p>
+          <form id="resource-form" class="admin-form">
+            <label>Select Player<select id="resource-player" required></select></label>
+            <div class="admin-resource-grid">
+              <label>Food Change<input id="delta-food" type="number" value="0"></label><label>Water Change<input id="delta-water" type="number" value="0"></label>
+              <label>Wood Change<input id="delta-wood" type="number" value="0"></label><label>Steel Change<input id="delta-steel" type="number" value="0"></label>
+              <label>Fuel Change<input id="delta-fuel" type="number" value="0"></label><label>Coins Change<input id="delta-coins" type="number" value="0"></label>
+              <label>Upgrade Materials Change<input id="delta-materials" type="number" value="0"></label><label>Recruit Tickets Change<input id="delta-tickets" type="number" value="0"></label>
+              <label>Arena Points Change<input id="delta-points" type="number" value="0"></label>
+            </div>
+            <button class="btn btn-secondary full" type="submit">Apply Resource Changes</button><div id="resource-message" class="admin-message"></div>
+          </form>
+        </section>
+
+        <section class="panel admin-panel admin-full">
+          <div class="eyebrow">WORLD EVENT SCHEDULER</div><h2>Create Wasteland Crisis Event</h2><p>Players must be online during the event and make progress on its objectives. Rewards can be claimed after reaching the target.</p>
+          <form id="crisis-form" class="admin-form">
+            <div class="form-row"><label>Event Name<input id="crisis-title" maxlength="80" required placeholder="e.g. Research Station Power Crisis"></label><label>Target Progress Points<input id="crisis-target" type="number" min="1" max="500" value="5" required></label></div>
+            <label>Event Description<textarea id="crisis-description" maxlength="2000" placeholder="Describe what players need to do"></textarea></label>
+            <div class="form-row"><label>Start Time<input id="crisis-start" type="datetime-local" required></label><label>End Time<input id="crisis-end" type="datetime-local" required></label></div>
+            <div class="eyebrow" style="margin-top:16px">Completion Rewards</div>
+            <div class="admin-resource-grid">
+              <label>Food<input id="crisis-food" type="number" min="0" value="0"></label><label>Water<input id="crisis-water" type="number" min="0" value="0"></label>
+              <label>Wood<input id="crisis-wood" type="number" min="0" value="0"></label><label>Steel<input id="crisis-steel" type="number" min="0" value="0"></label>
+              <label>Fuel<input id="crisis-fuel" type="number" min="0" value="0"></label><label>Coins<input id="crisis-coins" type="number" min="0" value="0"></label>
+              <label>Upgrade Materials<input id="crisis-materials" type="number" min="0" value="0"></label><label>Recruit Tickets<input id="crisis-tickets" type="number" min="0" value="0"></label>
+            </div>
+            <button class="btn btn-primary" type="submit">Create Crisis Event</button><div id="crisis-message" class="admin-message"></div>
+          </form>
+        </section>
+      </div>
+    </section>
+  
+  </main>
+  <div id="admin-toast" class="toast" role="status"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="modal-backdrop" class="modal-backdrop hidden"><div class="modal panel"><button id="modal-close" class="modal-close">×</button><div id="modal-content"></div></div></div>
+
+  <script>
+/* Supabase public browser config. Never put service_role/secret keys here. */
+window.GAME_CONFIG = {
+  SUPABASE_URL: "https://qbopynamzqvtlnehfbog.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_ZVV9W4_SNlpJcVdjTLHJKg_eIFkAw_O"
+};
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+(() => {
+  const CFG = window.GAME_CONFIG || {};
+  const configured = CFG.SUPABASE_URL && !CFG.SUPABASE_URL.includes('YOUR-PROJECT') && CFG.SUPABASE_ANON_KEY && !CFG.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
+  const $ = (id) => document.getElementById(id);
+  let sb = null, user = null, profile = null, resources = null, base = null, buildings = [], catalog = [], survivors = [], teamData = null, sessionTimer = null, realtimeChannel = null;
+  const RESOURCE_META = [
+    ['food','Food','🍚'],['water','Water','💧'],['wood','Wood','🪵'],['steel','Steel','▧'],['fuel','Fuel','⛽'],['coins','Coins','◉'],['training_materials','Upgrade Materials','✦']
+  ];
+  const BUILDING_ICONS = {command_center:'⌂',farm:'♧',water_station:'♒',sawmill:'⌁',steelworks:'▤',generator:'ϟ',medical_center:'✚',barracks:'▦',research_lab:'⌬',recruitment_center:'✧',exploration_center:'⌖'};
+  const SITE_ICONS = {market:'▧',hospital:'✚',industrial:'▤',forest:'♧',laboratory:'⌬'};
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = (n) => Number(n || 0).toLocaleString('zh-CN', {maximumFractionDigits:2});
+  const authEmail = (name) => `${String(name).trim().toLowerCase()}@players.example.com`;
+  function toast(msg){ const el=$('toast'); el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2800); }
+  function setAuthMessage(msg, bad=false){ $('auth-message').textContent=msg || ''; $('auth-message').style.color=bad?'#e99a88':'#e6b875'; }
+  function setConnection(ok,msg){ const el=$('connection-pill'); el.textContent=msg || (ok?'Online':'Disconnected'); el.className='pill '+(ok?'pill-success':'pill-muted'); }
+  function showAuthTab(which){ document.querySelectorAll('[data-auth-tab]').forEach(b=>b.classList.toggle('active',b.dataset.authTab===which)); $('login-form').classList.toggle('hidden',which!=='login'); $('register-form').classList.toggle('hidden',which!=='register'); setAuthMessage(''); }
+  function showPage(page){ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${page}`)); document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page)); }
+  function closeModal(){ $('modal-backdrop').classList.add('hidden'); }
+  function openModal(html){ $('modal-content').innerHTML=html; $('modal-backdrop').classList.remove('hidden'); }
+  function setBusy(btn,busy,text){ if(!btn)return; btn.disabled=busy; if(busy){btn.dataset.old=btn.textContent;btn.textContent=text||'Processing…';} else {btn.textContent=btn.dataset.old||btn.textContent;} }
+  function requireConfigured(){ if(!configured || !window.supabase){ $('config-warning').classList.remove('hidden'); $('connection-pill').textContent='Not Configured'; return false; } sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY); $('config-warning').classList.add('hidden'); return true; }
+  async function refreshTeamAvailability(){
+    if(!requireConfigured())return;
+    try{const {data,error}=await sb.rpc('get_team_availability');if(error)throw error;const sel=$('register-team');if(!sel)return;Array.from(sel.options).forEach(o=>{const t=(data||[]).find(x=>x.team_key===o.value);if(t){o.disabled=Number(t.member_count)>=Number(t.capacity);o.textContent=`${t.team_name}（${t.member_count}/${t.capacity}）${o.disabled?' · Full':''}`;}});if(sel.selectedOptions[0]?.disabled){const first=Array.from(sel.options).find(o=>!o.disabled);if(first)sel.value=first.value;}}
+    catch(e){console.warn('Failed to load team availability',e);}
+  }
+  async function register(){
+    if(!requireConfigured()) return;
+    const name=$('register-name').value.trim(), pass=$('register-password').value, confirm=$('register-confirm').value;
+    if(!/^[A-Za-z0-9_]{3,16}$/.test(name)){setAuthMessage('Player NamePlayer name must be 3–16 characters using letters, numbers, or underscores.',true);return;}
+    if(name.toLowerCase()==='admin'){setAuthMessage('admin This name is reserved for administrators. Choose another player name.',true);return;}
+    if(pass.length<8){setAuthMessage('PasswordUntil Password must be at least 8 characters.',true);return;}
+    if(pass!==confirm){setAuthMessage('The passwords do not match.',true);return;}
+    const btn=$('register-btn');setBusy(btn,true,'Create Account…');
+    try{
+      const {data,error}=await sb.auth.signUp({email:authEmail(name),password:pass,options:{data:{display_name:name}}});
+      if(error) throw error;
+      if(!data.session){setAuthMessage('Account submitted, but Supabase still requires email confirmation. Disable Email Confirmations in Supabase Authentication settings; this game does not use real email addresses.',true);return;}
+      const teamKey=$('register-team').value;
+      const {error:profileError}=await sb.rpc('register_player',{p_username:name,p_team_key:teamKey});
+      if(profileError) throw profileError;
+      setAuthMessage('Account created. Entering your base…');
+      await afterLogin();
+    }catch(e){setAuthMessage(e.message||'Registration failed. Check your Supabase settings.',true);}finally{setBusy(btn,false);}
+  }
+  async function login(){
+    if(!requireConfigured()) return;
+    const name=$('login-name').value.trim(), pass=$('login-password').value;
+    if(!/^[A-Za-z0-9_]{3,16}$/.test(name)){setAuthMessage('Enter a valid player name.',true);return;}
+    const btn=$('login-btn');setBusy(btn,true,'Sign InSigning in…');
+    try{const {error}=await sb.auth.signInWithPassword({email:authEmail(name),password:pass});if(error)throw error;await afterLogin();}
+    catch(e){setAuthMessage(e.message||'Sign InSign-in failed.',true);}finally{setBusy(btn,false);}
+  }
+  async function afterLogin(){
+    const {data:{user:u}}=await sb.auth.getUser(); user=u;
+    const {data:p,error}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
+    if(error) throw error;
+    if(!p){
+      const {data:isAdmin}=await sb.rpc('is_current_user_admin');
+      if(isAdmin){await sb.auth.signOut();setAuthMessage('This is an admin account. Use the Admin Login button below to open the Admin Console.',true);return;}
+      const candidate=user.user_metadata?.display_name;
+      if(candidate){const {error:e}=await sb.rpc('register_player',{p_username:candidate});if(e){await sb.auth.signOut();throw e;}return afterLogin();}
+      await sb.auth.signOut();throw new Error('Player profile not found. Contact an administrator.');
+    }
+    profile=p;
+    $('auth-view').classList.add('hidden');$('game-view').classList.remove('hidden');$('logout-btn').classList.remove('hidden');$('whoami').textContent=profile.username;$('player-name-label').textContent=profile.username;$('avatar-initial').textContent=profile.username.slice(0,1).toUpperCase();
+    await refreshAll();
+    setConnection(true,'Online');
+    startHeartbeat(); subscribeRealtime(); showPage('overview');
+  }
+  async function logout(){if(sessionTimer)clearInterval(sessionTimer);if(realtimeChannel)await sb.removeChannel(realtimeChannel);await sb.auth.signOut();user=null;profile=null;$('game-view').classList.add('hidden');$('auth-view').classList.remove('hidden');$('logout-btn').classList.add('hidden');$('whoami').textContent='SURVIVOR TERMINAL';setConnection(false,'Signed Out');}
+  async function fetchOne(table,filters={}){let q=sb.from(table).select('*');for(const [k,v] of Object.entries(filters))q=q.eq(k,v);const {data,error}=await q; if(error)throw error;return data||[];}
+  async function refreshAll(){
+    await sb.rpc('finalize_due_upgrades');
+    const [r,b,build,c,s]=await Promise.all([
+      sb.from('resources').select('*').eq('owner_id',user.id).single(),
+      sb.from('bases').select('*').eq('owner_id',user.id).single(),
+      sb.from('player_buildings').select('*, building_catalog(*)').eq('owner_id',user.id).order('building_key'),
+      sb.from('survivor_catalog').select('*').eq('is_active',true).order('name'),
+      sb.from('player_survivors').select('*, survivor_catalog(*)').eq('owner_id',user.id).order('owned_at',{ascending:false})
+    ]);
+    if(r.error)throw r.error;if(b.error)throw b.error;if(build.error)throw build.error;if(c.error)throw c.error;if(s.error)throw s.error;
+    resources=r.data;base=b.data;buildings=build.data||[];catalog=c.data||[];survivors=s.data||[];
+    renderResources();renderOverview();renderBuildings();renderSurvivors();renderExplore();await renderMail();await renderCrises();await loadTeam();
+  }
+  async function loadTeam(){
+    const box=$('team-content');
+    try{
+      const {data,error}=await sb.rpc('get_my_team');if(error)throw error;teamData=data;
+      if(!data||!data.team){box.innerHTML='<div class="team-empty">You have not joined a team. Contact an administrator to check your team assignment.</div>';return;}
+      const t=data.team, members=data.members||[], tr=data.resources||{}, tech=data.technologies||[], buildings=data.buildings||[], special=data.special_facilities||[], war=data.active_war||data.pending_war, trades=data.trade_offers||[], proxies=data.proxy_actions||[];
+      const captainName=members.find(m=>m.user_id===t.captain_user_id)?.username||'Not Assigned';
+      const isCaptain=t.my_role==='captain';
+      const memberHtml=members.map(m=>`<div class="team-member"><div class="member-avatar">${m.role==='captain'?'👑':'🧑‍🚀'}</div><b>${esc(m.username||'Survivors')}</b><small>${m.role==='captain'?'Captain':'Member'}${m.user_id===user.id?' · ':''}</small></div>`).join('');
+      const resKeys=[['food','Food','🍖'],['water','Water','💧'],['wood','Wood','🪵'],['steel','Steel','🔩'],['fuel','Fuel','⛽'],['coins','Coins','🪙']];
+      const resHtml=resKeys.map(([k,n,i])=>`<div class="team-resource"><small>${i} ${n}</small><b>${fmt(tr[k])}</b></div>`).join('');
+      const bHtml=buildings.map(b=>`<div class="team-line"><b>${esc(b.display_name||b.building_key)} · Lv.${b.level}</b><span>${b.upgrade_ends_at?'Upgrading':isCaptain?`<button class="btn btn-secondary" data-team-upgrade-building="${esc(b.building_key)}">Upgrade</button>`:`<button class="btn btn-ghost" data-proxy-request-type="upgrade_building" data-proxy-target="${esc(b.building_key)}">Request Joint Upgrade</button>`}</span></div>`).join('')||'<div class="team-empty">Team base buildings have not been initialized.</div>';
+      const specialHtml=special.map(x=>`<div class="team-line"><b>🏛️ ${esc(x.display_name||x.facility_key)}</b><span>Lv.${x.level}</span></div>`).join('');
+      const techHtml=tech.map(x=>`<div class="team-line"><b>${esc(x.display_name||x.tech_key)} · Lv.${x.level}</b><span>+${Number(x.bonus_per_level||0)*Number(x.level||0)}% ${isCaptain?`<button class="btn btn-secondary" data-team-upgrade-tech="${esc(x.tech_key)}">Research</button>`:`<button class="btn btn-ghost" data-proxy-request-type="upgrade_technology" data-proxy-target="${esc(x.tech_key)}">Request Joint Research</button>`}</span></div>`).join('')||'<div class="team-empty">Team technologies have not been initialized.</div>';
+      let warHtml='';
+      if(war?.status==='active') warHtml=`<div class="team-line"><b>War in Progress</b><span>${esc(war.attacker_team_key)} → ${esc(war.defender_team_key)}</span></div>${isCaptain?`<button class="btn btn-secondary" data-team-peace="${war.id}">Confirm Ceasefire</button>`:'<p class="muted">A ceasefire requires confirmation from both team captains.</p>'}`;
+      else if(war?.status==='voting') warHtml=`<div class="team-line"><b>War Declaration Vote</b><span>Approved ${war.yes_votes||1} / 3</span></div><button class="btn btn-primary" data-war-vote="${war.id}" data-war-approve="true" ${isCaptain?'disabled':''}>Approve Declaration</button><button class="btn btn-ghost" data-war-vote="${war.id}" data-war-approve="false" ${isCaptain?'disabled':''}>Reject Declaration</button>`;
+      else warHtml=`<div class="team-line"><b>Current Status</b><span>Peace</span></div>${isCaptain?'<button id="team-war-btn" class="btn btn-danger">Declare War on the Other Team</button>':'<p class="muted">The captain initiates the declaration and automatically counts as one approval vote.</p>'}`;
+      const tradeHtml=trades.length?trades.map(o=>`<div class="team-line"><b>${o.from_team_key} ⇄ ${o.to_team_key} · ${o.status==='pending'?'Pending':o.status==='accepted'?'Completed':'Rejected'}</b><span>${o.status==='pending'&&isCaptain&&o.to_team_key===t.team_key?`<button class="btn btn-primary" data-trade-confirm="${o.id}" data-trade-accept="true">Accept</button> <button class="btn btn-ghost" data-trade-confirm="${o.id}" data-trade-accept="false">Reject</button>`:''}</span></div>`).join(''):'<div class="team-empty">No trade records.</div>';
+      const proxyHtml=proxies.filter(a=>a.status==='pending').map(a=>`<div class="team-line"><b>${a.action_type==='upgrade_building'?'Building Upgrade':'Technology Research'}Request: ${esc(a.target_key)}</b><span>${a.requested_by===user.id?'Waiting for the other team member to approve':`<button class="btn btn-primary" data-proxy-approve="${a.id}" data-proxy-yes="true">Approve</button> <button class="btn btn-ghost" data-proxy-approve="${a.id}" data-proxy-yes="false">Reject</button>`}</span></div>`).join('');
+      box.innerHTML=`<div class="team-hero panel"><div class="eyebrow">${esc(t.team_key.toUpperCase())} · TEAM COMMAND</div><h2>🏰 ${esc(t.team_name)}</h2><p>Captain：${esc(captainName)}　·　Your Role：${isCaptain?'Captain':'Member'}</p><p>The team headquarters produces resources independently. Personal resources are never transferred automatically.</p><div class="team-members">${memberHtml}</div><div class="team-resources">${resHtml}</div></div><div class="team-columns"><section class="panel team-box"><h3>🏗️ Headquarters Facilities</h3><div class="team-list">${bHtml}</div><h3 style="margin-top:18px">🏛️ Team Facilities</h3><div class="team-list">${specialHtml}</div><h3 style="margin-top:18px">🧪 Team Technologies</h3><div class="team-list">${techHtml}</div>${proxyHtml?`<h3 style="margin-top:18px">🤝 Joint Management Approvals</h3><div class="team-list">${proxyHtml}</div>`:''}</section><section class="panel team-box"><h3>🤝 Voluntary Resource Donation</h3><p class="muted">Donated resources go to the team headquarters and can only be used for headquarters and team technologies.</p><div class="team-donate-form"><label>Food<input id="donate-food" type="number" min="0" value="0"></label><label>Water<input id="donate-water" type="number" min="0" value="0"></label><label>Wood<input id="donate-wood" type="number" min="0" value="0"></label><label>Steel<input id="donate-steel" type="number" min="0" value="0"></label><label>Fuel<input id="donate-fuel" type="number" min="0" value="0"></label><label>Coins<input id="donate-coins" type="number" min="0" value="0"></label></div><button id="team-donate-btn" class="btn btn-primary">Confirm Donation</button><h3 style="margin-top:18px">📦 Inter-Team Trade</h3><p class="muted">Trades are executed only after both team captains confirm.</p>${isCaptain?`<div class="team-small-form"><label>Wood Offered<input id="trade-give-wood" type="number" min="0" value="0"></label><label>Steel Offered<input id="trade-give-steel" type="number" min="0" value="0"></label><label>Wood Requested<input id="trade-get-wood" type="number" min="0" value="0"></label><label>Steel Requested<input id="trade-get-steel" type="number" min="0" value="0"></label></div><button id="team-trade-create" class="btn btn-secondary">Propose Trade to Other Team</button>`:'<p class="muted">Trades are proposed and confirmed by team captains.</p>'}<div class="team-list" style="margin-top:10px">${tradeHtml}</div><h3 style="margin-top:18px">⚔️ Diplomacy & War</h3>${warHtml}<p class="muted">A captain’s declaration counts as one approval vote. War begins when two votes approve. Both captains must agree to a ceasefire; an admin can force an end.</p></section></div>`;
+      $('team-donate-btn').onclick=donateToTeam;
+      $('team-war-btn')?.addEventListener('click',startTeamWar);
+      $('team-trade-create')?.addEventListener('click',createTeamTrade);
+      box.querySelectorAll('[data-team-peace]').forEach(b=>b.onclick=()=>approvePeace(b.dataset.teamPeace));
+      box.querySelectorAll('[data-war-vote]').forEach(b=>b.onclick=()=>voteTeamWar(b.dataset.warVote,b.dataset.warApprove==='true'));
+      box.querySelectorAll('[data-trade-confirm]').forEach(b=>b.onclick=()=>confirmTeamTrade(b.dataset.tradeConfirm,b.dataset.tradeAccept==='true'));
+      box.querySelectorAll('[data-team-upgrade-building]').forEach(b=>b.onclick=()=>upgradeTeamBuilding(b.dataset.teamUpgradeBuilding));
+      box.querySelectorAll('[data-team-upgrade-tech]').forEach(b=>b.onclick=()=>upgradeTeamTech(b.dataset.teamUpgradeTech));
+      box.querySelectorAll('[data-proxy-request-type]').forEach(b=>b.onclick=()=>requestProxyAction(b.dataset.proxyRequestType,b.dataset.proxyTarget));
+      box.querySelectorAll('[data-proxy-approve]').forEach(b=>b.onclick=()=>approveProxyAction(b.dataset.proxyApprove,b.dataset.proxyYes==='true'));
+    }catch(e){box.innerHTML=`<div class="team-empty">Failed to load team data: ${esc(e.message)}。Run the team system migration SQL in Supabase first.</div>`;}
+  }
+  async function createTeamTrade(){
+    const give={wood:Number($('trade-give-wood').value||0),steel:Number($('trade-give-steel').value||0)};
+    const receive={wood:Number($('trade-get-wood').value||0),steel:Number($('trade-get-steel').value||0)};
+    if(!Object.values(give).some(x=>x>0)||!Object.values(receive).some(x=>x>0)){toast('Both teams must enter resource quantities.');return;}
+    const target=teamData.team.team_key==='alpha'?'bravo':'alpha';const {error}=await sb.rpc('create_team_trade_offer',{p_target_team_key:target,p_give:give,p_receive:receive});if(error){toast(error.message);return;}toast('Trade proposal sent. Waiting for the other team captain.');await loadTeam();
+  }
+  async function confirmTeamTrade(id,accept){const {error}=await sb.rpc('confirm_team_trade_offer',{p_offer_id:id,p_accept:accept});if(error){toast(error.message);return;}toast(accept?'Trade confirmed and executed.':'Trade rejected.');await refreshAll();}
+  async function voteTeamWar(id,approve){const {data,error}=await sb.rpc('vote_team_war',{p_war_id:id,p_approve:approve});if(error){toast(error.message);return;}toast(`Vote recorded: approve  ${data.yes_votes}  votes, reject  ${data.no_votes}  votes.`);await loadTeam();}
+  async function upgradeTeamBuilding(key){const {error}=await sb.rpc('upgrade_team_building',{p_building_key:key});if(error){toast(error.message);return;}toast('Team headquarters building upgrade started.');await loadTeam();}
+  async function upgradeTeamTech(key){const {error}=await sb.rpc('upgrade_team_technology',{p_tech_key:key});if(error){toast(error.message);return;}toast('Team technology research started.');await loadTeam();}
+  async function requestProxyAction(type,key){const {error}=await sb.rpc('request_team_proxy_action',{p_action_type:type,p_target_key:key});if(error){toast(error.message);return;}toast('Joint management request sent. Waiting for the other team member.');await loadTeam();}
+  async function approveProxyAction(id,yes){const {error}=await sb.rpc('approve_team_proxy_action',{p_action_id:id,p_approve:yes});if(error){toast(error.message);return;}toast(yes?'Both team members approved. Action executed.':'Joint action rejected.');await loadTeam();}
+  async function donateToTeam(){
+    const keys=['food','water','wood','steel','fuel','coins'];const deltas={};keys.forEach(k=>deltas[k]=Number($('donate-'+k).value||0));
+    if(!keys.some(k=>deltas[k]>0)){toast('Enter the resource amounts to donate first.');return;}
+    const {error}=await sb.rpc('donate_to_team',{p_deltas:deltas});if(error){toast(error.message);return;}toast('Resources donated to team headquarters.');await refreshAll();
+  }
+  async function startTeamWar(){
+    const other=teamData?.team?.team_key==='alpha'?'bravo':'alpha';
+    const {data,error}=await sb.rpc('propose_team_war',{p_target_team_key:other});if(error){toast(error.message);return;}toast('War declaration submitted. The captain automatically counts as one approval vote.');await loadTeam();
+  }
+  async function approvePeace(id){const {error}=await sb.rpc('approve_team_peace',{p_war_id:id});if(error){toast(error.message);return;}toast('Ceasefire approval recorded. The war ends when both captains agree.');await loadTeam();}
+  function renderResources(){ $('resource-strip').innerHTML=RESOURCE_META.map(([key,label,icon])=>`<div class="resource-item"><small><span class="resource-symbol">${icon}</span>${label}</small><b>${fmt(resources?.[key])}</b></div>`).join('');$('ticket-count').textContent=fmt(resources?.recruit_tickets);$('gacha-ticket-count').textContent=fmt(resources?.recruit_tickets);$('arena-points').textContent=fmt(resources?.arena_points); }
+  function renderOverview(){
+    $('base-name-label').textContent=base?.base_name||'Personal Shelter';$('overview-base-name').textContent=base?.base_name||'Personal Shelter';
+    const command=buildings.find(b=>b.building_key==='command_center');$('command-level').textContent=`Lv.${command?.level||1}`;
+    $('survivor-count').innerHTML=`${survivors.length}<span>/100</span>`;$('survivor-meter').style.width=`${Math.min(100,survivors.length)}%`;$('survivor-total-label').textContent=`${survivors.length} / 100`;
+    const active=buildings.filter(b=>b.level>0).length; const upgrading=buildings.filter(b=>b.upgrade_ends_at).length;
+    $('base-status-list').innerHTML=[['Active Facilities',`${active} facilities`],['Upgrading',`${upgrading} facilities`],['Survivors',`${survivors.length}/100`],['Online Status','Production Active']].map(x=>`<div class="status-cell"><b>${x[1]}</b><small>${x[0]}</small></div>`).join('');
+  }
+  function renderBuildings(){
+    $('building-grid').innerHTML=buildings.map(row=>{const c=row.building_catalog||{};const cost=`Food ${fmt(c.base_food_cost*(row.level||1))} · Wood ${fmt(c.base_wood_cost*(row.level||1))} · Steel ${fmt(c.base_steel_cost*(row.level||1))} · Coins ${fmt(c.base_coin_cost*(row.level||1))}`;let status='Available to Upgrade';if(row.upgrade_ends_at)status=new Date(row.upgrade_ends_at)<=new Date()?'Upgrade Complete':'Upgrading';return `<article class="panel building-card"><div class="building-top"><div class="building-icon">${BUILDING_ICONS[row.building_key]||'▦'}</div><span class="pill pill-muted">Lv.${row.level}</span></div><h3>${esc(c.display_name||row.building_key)}</h3><p>${esc(c.description||'Base Facilities')}</p><div class="building-meta"><span>${status}</span><span>${row.upgrade_ends_at?new Date(row.upgrade_ends_at).toLocaleTimeString():'Upgrade Duration '+(c.upgrade_minutes||1)*row.level+'  minutes'}</span></div><div class="building-cost">Upgrade Cost: ${cost}</div><button class="btn btn-secondary" data-upgrade="${esc(row.building_key)}" ${row.upgrade_ends_at?'disabled':''}>${row.upgrade_ends_at?'Upgrade in Progress':'Start Upgrade'}</button></article>`;}).join('');
+    $('building-grid').querySelectorAll('[data-upgrade]').forEach(b=>b.addEventListener('click',()=>upgradeBuilding(b.dataset.upgrade,b)));
+  }
+  async function upgradeBuilding(key,btn){setBusy(btn,true,'Submitting…');try{const {data,error}=await sb.rpc('start_building_upgrade',{p_building_key:key});if(error)throw error;toast('Upgrade started. It will take effect automatically when complete.');await refreshAll();}catch(e){toast(e.message||'Upgrade Failed');}finally{setBusy(btn,false);}}
+  function renderSurvivors(){
+    $('survivor-grid').innerHTML=survivors.length?survivors.map(s=>{const c=s.survivor_catalog||{};const rarity=c.rarity||'common';const names={common:'Common',uncommon:'Uncommon',rare:'Rare',epic:'Epic',legendary:'Legendary'};return `<article class="panel survivor-card"><span class="rarity rarity-${rarity}">${names[rarity]||rarity}</span><h3>${esc(c.name||s.survivor_id)}</h3><p>${esc(c.profession||'Survivors')} · ${esc(c.skill_name||'Basic Skill')}</p><div class="survivor-stats"><div>Lv.${s.level}</div><div>${s.stars}★</div><div><span>Power</span> ${fmt(c.base_power||0)}</div></div><div class="tiny-note">${esc(c.skill_description||'')}</div></article>`;}).join(''):'<div class="panel empty-state" style="padding:24px;color:#91a3af">No survivors yet. Visit the Recruitment Center and use Recruit Tickets.</div>';
+  }
+  async function drawOne(){const btn=$('draw-one-btn');setBusy(btn,true,'Recruiting…');try{const {data,error}=await sb.rpc('perform_gacha',{p_count:1});if(error)throw error;await refreshAll();const result=Array.isArray(data)?data[0]:data;openModal(`<div class="eyebrow">RECRUITMENT RESULT</div><h2>${esc(result?.name||'Recruitment Complete')}</h2><p class="muted-text">${esc(result?.rarity_label||'Survivors')}</p><div class="notice-panel"><b>${result?.duplicate?'Duplicate Converted':'New Survivor'}</b><span>${esc(result?.message||'Results saved.')}</span></div><button class="btn btn-primary full" id="result-close">Back to Roster</button>`);$('result-close').onclick=closeModal;}catch(e){toast(e.message||'Recruitment Failed');}finally{setBusy(btn,false);}}
+  function renderExplore(){const sites=[['market','Abandoned Mall','Food, drinking water, and daily supplies may be found.','Short Search'],['hospital','Old Hospital','Medical supplies and upgrade materials may be found.','High Risk'],['industrial','Industrial Zone','Wood, steel, and fuel may be found.','Supply Run'],['forest','Forest','Wood and basic food may be found.','Wilderness'],['laboratory','Research Facility','Research materials and Recruit Tickets may be found.','Special Location']];$('explore-grid').innerHTML=sites.map(([key,name,desc,tag])=>`<article class="panel explore-card"><div class="building-icon">${SITE_ICONS[key]}</div><h3>${name}</h3><p>${desc}</p><div class="building-meta"><span>${tag}</span><span>Online Action</span></div><button class="btn btn-secondary" data-explore="${key}">Start Investigation</button></article>`).join('');$('explore-grid').querySelectorAll('[data-explore]').forEach(b=>b.addEventListener('click',()=>explore(b.dataset.explore,b)));}
+  async function explore(key,btn){setBusy(btn,true,'Investigating…');try{const {data,error}=await sb.rpc('perform_exploration',{p_site_key:key});if(error)throw error;await refreshAll();const rewards=data.rewards||{};$('explore-result').textContent=`Investigation complete: ${data.event_text||'Supplies discovered'}。Obtained: ${Object.entries(rewards).filter(([,v])=>Number(v)>0).map(([k,v])=>`${k} +${v}`).join('、')}`;toast('Exploration results saved.');}catch(e){$('explore-result').textContent=e.message||'Exploration failed';}finally{setBusy(btn,false);}}
+  async function renderMail(){try{const {data:mail,error}=await sb.from('game_mail').select('*').or(`recipient_user_id.is.null,recipient_user_id.eq.${user.id}`).order('created_at',{ascending:false});if(error)throw error;const {data:receipts}=await sb.from('game_mail_receipts').select('*').eq('user_id',user.id);const map=new Map((receipts||[]).map(r=>[r.mail_id,r]));const rows=mail||[];const unread=rows.filter(m=>!map.get(m.id)?.read_at).length;$('unread-dot').classList.toggle('hidden',unread===0);$('mail-list').innerHTML=rows.length?rows.map(m=>{const r=map.get(m.id);const hasReward=m.rewards&&Object.values(m.rewards).some(v=>Number(v)>0);return `<article class="panel mail-card"><div><h3>${esc(m.subject)} ${!r?.read_at?'<span class="pill pill-warning">Unread</span>':''}</h3><p>${esc(m.body).replace(/\n/g,'<br>')}</p><div class="mail-meta">${new Date(m.created_at).toLocaleString()} · ${m.mail_type||'System Mail'}</div></div><div class="mail-actions"><button class="btn btn-ghost" data-read-mail="${m.id}">${r?.read_at?'Read':'Mark as Read'}</button>${hasReward?`<button class="btn btn-primary" data-claim-mail="${m.id}" ${r?.claimed_at?'disabled':''}>${r?.claimed_at?'Claimed':'Claim Reward'}</button>`:''}</div></article>`;}).join(''):'<div class="panel" style="padding:24px;color:#91a3af">Your inbox is empty.</div>';
+      $('mail-list').querySelectorAll('[data-read-mail]').forEach(b=>b.onclick=()=>markRead(b.dataset.readMail));$('mail-list').querySelectorAll('[data-claim-mail]').forEach(b=>b.onclick=()=>claimMail(b.dataset.claimMail));
+    }catch(e){$('mail-list').innerHTML=`<div class="panel" style="padding:18px;color:#e99a88">Failed to load inbox: ${esc(e.message)}</div>`;}}
+  async function markRead(id){const {error}=await sb.rpc('mark_mail_read',{p_mail_id:id});if(error){toast(error.message);return;}await renderMail();}
+  async function claimMail(id){const {data,error}=await sb.rpc('claim_mail_reward',{p_mail_id:id});if(error){toast(error.message);return;}await refreshAll();toast('Mail rewards claimed.');}
+  async function renderCrises(){const {data,error}=await sb.from('crisis_events').select('*').order('starts_at',{ascending:false});if(error){$('crisis-list').innerHTML=`<div class="panel" style="padding:18px">Failed to load events: ${esc(error.message)}</div>`;return;}const {data:parts}=await sb.from('crisis_participants').select('*').eq('user_id',user.id);const pmap=new Map((parts||[]).map(p=>[p.event_id,p]));$('crisis-list').innerHTML=(data||[]).length?(data||[]).map(e=>{const p=pmap.get(e.id);const active=new Date(e.starts_at)<=new Date()&&new Date(e.ends_at)>=new Date();return `<article class="panel crisis-card"><div><h3>${esc(e.title)} ${active?'<span class="pill pill-success">Active</span>':'<span class="pill pill-muted">Not Open / Ended</span>'}</h3><p>${esc(e.description||'')}</p><div class="mail-meta">${new Date(e.starts_at).toLocaleString()} Until  ${new Date(e.ends_at).toLocaleString()} · Target  ${e.target_points}  pts · My Progress  ${p?.points||0}</div></div><div class="mail-actions">${!p?`<button class="btn btn-secondary" data-join-crisis="${e.id}" ${!active?'disabled':''}>Join Event</button>`:`<button class="btn btn-secondary" data-contribute-crisis="${e.id}" ${!active||p.points>=e.target_points?'disabled':''}>Complete One Task</button><button class="btn btn-primary" data-claim-crisis="${e.id}" ${p.points<e.target_points||p.claimed_at?'disabled':''}>${p.claimed_at?'Claimed':'Claim Reward'}</button>`}</div></article>`;}).join(''):'<div class="panel" style="padding:24px;color:#91a3af">There are no crisis events right now. Wait for an administrator to publish one.</div>';
+      $('crisis-list').querySelectorAll('[data-join-crisis]').forEach(b=>b.onclick=()=>crisisAction('join_crisis',b.dataset.joinCrisis));$('crisis-list').querySelectorAll('[data-contribute-crisis]').forEach(b=>b.onclick=()=>crisisAction('crisis_contribute',b.dataset.contributeCrisis));$('crisis-list').querySelectorAll('[data-claim-crisis]').forEach(b=>b.onclick=()=>crisisAction('claim_crisis_reward',b.dataset.claimCrisis));}
+  async function crisisAction(fn,id){const {data,error}=await sb.rpc(fn,{p_event_id:id});if(error){toast(error.message);return;}await refreshAll();toast(fn==='claim_crisis_reward'?'Crisis rewards claimed.':'Event progress updated.');}
+  function startHeartbeat(){if(sessionTimer)clearInterval(sessionTimer);const tick=async()=>{if(document.visibilityState!=='visible'||!user)return;const {error}=await sb.rpc('heartbeat_and_produce');if(error){setConnection(false,'Connection Error');console.warn(error);}else{await sb.rpc('team_heartbeat_and_produce');setConnection(true,'Online');await refreshResourcesOnly();}};tick();sessionTimer=setInterval(tick,20000);}
+  async function refreshResourcesOnly(){const {data,error}=await sb.from('resources').select('*').eq('owner_id',user.id).single();if(!error){resources=data;renderResources();}}
+  function subscribeRealtime(){if(realtimeChannel)sb.removeChannel(realtimeChannel);realtimeChannel=sb.channel(`player-state:${user.id}`).on('postgres_changes',{event:'*',schema:'public',table:'resources',filter:`owner_id=eq.${user.id}`},()=>refreshResourcesOnly()).on('postgres_changes',{event:'*',schema:'public',table:'game_mail'},()=>renderMail()).subscribe();}
+  function bind(){document.querySelectorAll('[data-auth-tab]').forEach(b=>b.onclick=()=>showAuthTab(b.dataset.authTab));$('login-btn').onclick=login;$('register-btn').onclick=register;$('logout-btn').onclick=logout;$('refresh-btn').onclick=()=>refreshAll().then(()=>toast('Data refreshed.')).catch(e=>toast(e.message));$('mail-refresh-btn').onclick=renderMail;$('draw-one-btn').onclick=drawOne;$('team-refresh-btn').onclick=loadTeam;$('modal-close').onclick=closeModal;$('modal-backdrop').onclick=e=>{if(e.target===$('modal-backdrop'))closeModal();};document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>showPage(b.dataset.jump));$('local-clock').textContent=new Date().toLocaleTimeString();setInterval(()=>$('local-clock').textContent=new Date().toLocaleTimeString(),1000);}
+  async function boot(){bind();if(!requireConfigured())return;await refreshTeamAvailability();const {data:{session}}=await sb.auth.getSession();if(session){try{await afterLogin();}catch(e){toast(e.message||'Failed to load player data');}}}
+  boot();
+})();
+
+  </script>
+  <script>
+
+  (()=>{
+    const CFG=window.GAME_CONFIG||{};const configured=CFG.SUPABASE_URL&&!CFG.SUPABASE_URL.includes('YOUR-PROJECT')&&CFG.SUPABASE_ANON_KEY&&!CFG.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
+    const $=id=>document.getElementById(id);let sb=null,players=[];
+    const email=name=>`${String(name).trim().toLowerCase()}@players.example.com`;
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function msg(id,text,bad=false){$(id).textContent=text||'';$(id).style.color=bad?'#e99a88':'#e6b875';}
+    function toast(text){$('admin-toast').textContent=text;$('admin-toast').classList.add('show');setTimeout(()=>$('admin-toast').classList.remove('show'),2800);}
+    async function refresh(){const {data,error}=await sb.rpc('admin_overview');if(error)throw error;players=data.players||[];renderPlayers();}
+    function renderPlayers(){
+      $('player-table').innerHTML=players.length?`<table class="admin-table"><thead><tr><th>Player</th><th>Food</th><th>Water</th><th>Wood</th><th>Steel</th><th>Coins</th></tr></thead><tbody>${players.map(p=>`<tr><td>${esc(p.username)}</td><td>${Number(p.resources?.food||0).toLocaleString()}</td><td>${Number(p.resources?.water||0).toLocaleString()}</td><td>${Number(p.resources?.wood||0).toLocaleString()}</td><td>${Number(p.resources?.steel||0).toLocaleString()}</td><td>${Number(p.resources?.coins||0).toLocaleString()}</td></tr>`).join('')}</tbody></table>`:'<p>No players registered yet.</p>';
+      const opts=players.map(p=>`<option value="${esc(p.username)}">${esc(p.username)}</option>`).join('');$('resource-player').innerHTML=opts;$('mail-recipient').innerHTML='<option value="all">All Players</option>'+opts;const teamOpts=players.map(p=>`<option value="${esc(p.id)}">${esc(p.username)}</option>`).join('');if($('team-admin-player'))$('team-admin-player').innerHTML=teamOpts;
+    }
+    async function adminAssignTeam(){try{const {error}=await sb.rpc('admin_assign_team_member',{p_user_id:$('team-admin-player').value,p_team_key:$('team-admin-team').value});if(error)throw error;msg('team-admin-message','Player team updated.');await refresh();toast('Team member updated.');}catch(e){msg('team-admin-message',e.message,true);}}
+    async function adminSetCaptain(){try{const {error}=await sb.rpc('admin_set_team_captain',{p_user_id:$('team-admin-player').value,p_team_key:$('team-admin-team').value});if(error)throw error;msg('team-admin-message','Captain appointed.');await refresh();toast('Captain appointment successful.');}catch(e){msg('team-admin-message',e.message,true);}}
+    async function login(){if(!configured||!window.supabase){$('admin-config-warning').classList.remove('hidden');return;}sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY);const name=$('admin-name').value.trim();const btn=$('admin-login-btn');btn.disabled=true;try{const {error}=await sb.auth.signInWithPassword({email:email(name),password:$('admin-password').value});if(error)throw error;const {data,error:e}=await sb.rpc('admin_overview');if(e)throw e;players=data.players||[];renderPlayers();$('admin-login').classList.add('hidden');$('admin-dashboard').classList.remove('hidden');$('admin-logout').classList.remove('hidden');}catch(e){msg('admin-login-message',e.message||'Login failed or this account does not have admin privileges.',true);if(sb)await sb.auth.signOut();}finally{btn.disabled=false;}}
+    async function logout(){if(sb)await sb.auth.signOut();$('admin-dashboard').classList.add('hidden');$('admin-login').classList.remove('hidden');$('admin-logout').classList.add('hidden');} window.__DOOMSDAY_ADMIN_SIGNOUT=logout;
+    const val=id=>Number($(id).value||0);
+    function rewardObject(prefix){return {food:val(prefix+'-food'),water:val(prefix+'-water'),wood:val(prefix+'-wood'),steel:val(prefix+'-steel'),fuel:val(prefix+'-fuel'),coins:val(prefix+'-coins'),training_materials:val(prefix+'-materials'),recruit_tickets:val(prefix+'-tickets')};}
+    async function sendMail(e){e.preventDefault();msg('mail-message','Sending…');try{const recipient=$('mail-recipient').value==='all'?null:$('mail-recipient').value;const expiry=$('mail-expiry').value?new Date($('mail-expiry').value).toISOString():null;const {data,error}=await sb.rpc('admin_send_mail',{p_recipient_username:recipient,p_subject:$('mail-subject').value,p_body:$('mail-body').value,p_mail_type:$('mail-type').value,p_rewards:rewardObject('mail'),p_expires_at:expiry});if(error)throw error;msg('mail-message','Mail sent. ID: '+data);$('mail-form').reset();['mail-food','mail-water','mail-wood','mail-steel','mail-fuel','mail-coins','mail-materials','mail-tickets'].forEach(id=>$(id).value=0);toast('In-game mail sent.');}catch(e){msg('mail-message',e.message,true);}}
+    async function adjustResources(e){e.preventDefault();msg('resource-message','Applying changes…');try{const deltas={food:val('delta-food'),water:val('delta-water'),wood:val('delta-wood'),steel:val('delta-steel'),fuel:val('delta-fuel'),coins:val('delta-coins'),training_materials:val('delta-materials'),recruit_tickets:val('delta-tickets'),arena_points:val('delta-points')};const {error}=await sb.rpc('admin_adjust_resources',{p_username:$('resource-player').value,p_deltas:deltas});if(error)throw error;msg('resource-message','Resource adjustment successful.');await refresh();toast('Player resources updated.');}catch(e){msg('resource-message',e.message,true);}}
+    async function createCrisis(e){e.preventDefault();msg('crisis-message','Creating…');try{const start=new Date($('crisis-start').value),end=new Date($('crisis-end').value);const {data,error}=await sb.rpc('admin_create_crisis',{p_title:$('crisis-title').value,p_description:$('crisis-description').value,p_starts_at:start.toISOString(),p_ends_at:end.toISOString(),p_target_points:val('crisis-target'),p_rewards:rewardObject('crisis')});if(error)throw error;msg('crisis-message','Crisis event created. ID: '+data);toast('Crisis event created.');}catch(e){msg('crisis-message',e.message,true);}}
+    $('admin-login-btn').onclick=login;$('admin-logout').onclick=logout;$('admin-refresh').onclick=()=>refresh().then(()=>toast('PlayerData refreshed.')).catch(e=>toast(e.message));$('team-admin-assign').onclick=adminAssignTeam;$('team-admin-captain').onclick=adminSetCaptain;$('mail-form').onsubmit=sendMail;$('resource-form').onsubmit=adjustResources;$('crisis-form').onsubmit=createCrisis;
+    if(!configured)$('admin-config-warning').classList.remove('hidden');
+    const now=new Date();const later=new Date(now.getTime()+24*60*60*1000);const localInput=d=>{const offset=d.getTimezoneOffset()*60000;return new Date(d.getTime()-offset).toISOString().slice(0,16);};$('crisis-start').value=localInput(now);$('crisis-end').value=localInput(later);
+  })();
+  
+  </script>
+  <script>
+// Single-file navigation: player login/register <-> admin login/dashboard.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  $('show-admin-btn').addEventListener('click', () => {
+    $('auth-view').classList.add('hidden');
+    $('game-view').classList.add('hidden');
+    $('admin-view').classList.remove('hidden');
+  });
+  $('admin-back-btn').addEventListener('click', async () => {
+    try { if (window.__DOOMSDAY_ADMIN_SIGNOUT) await window.__DOOMSDAY_ADMIN_SIGNOUT(); } catch (e) {}
+    $('admin-view').classList.add('hidden');
+    $('admin-dashboard').classList.add('hidden');
+    $('admin-login').classList.remove('hidden');
+    $('admin-logout').classList.add('hidden');
+    $('auth-view').classList.remove('hidden');
+  });
+})();
+  </script>
+</body>
+</html>
